@@ -30,11 +30,15 @@ for pdf_file in sys.argv[1:]:
     pdf_beads = get_beads_from_pdf(pdf_file)
     for bead, count in pdf_beads.items():
         beads[bead] = beads.get(bead, 0) + count
+    print("Processed " + pdf_file)
 
 if not os.path.exists("output"):
     os.mkdir("output")
 
 curTime = time.strftime("%Y%m%d-%H%M%S", time.localtime())
-with open("output/output_" + curTime + ".csv", 'w') as f:
+fileName = "output/output_" + curTime + ".csv"
+with open(fileName, 'w') as f:
     for bead, count in beads.items():
         f.write(f"{bead},{count}\n")
+
+print("Bead counts have been summed and saved to " + fileName)
