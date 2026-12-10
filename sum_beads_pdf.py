@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 import pdfplumber
 
 def get_beads_from_pdf(pdf_file):
@@ -32,7 +33,8 @@ for pdf_file in sys.argv[1:]:
 
 if not os.path.exists("output"):
     os.mkdir("output")
-    
-with open("output/output_" + sys.argv[1].replace(".pdf", "") + ".csv", 'w') as f:
+
+curTime = time.strftime("%Y%m%d-%H%M%S", time.localtime())
+with open("output/output_" + curTime + ".csv", 'w') as f:
     for bead, count in beads.items():
         f.write(f"{bead},{count}\n")
