@@ -2,6 +2,12 @@ import os
 import sys
 import time
 import pdfplumber
+import argparse
+
+parser = argparse.ArgumentParser(description="Count beads exported from Beadifier.")
+
+parser.add_argument("inputs", nargs="+", help="Input PDF files or directories")
+parser.add_argument("-o", "--output", type=str, help="Output directory and/or name for the CSV file")
 
 def get_beads_from_pdf(pdf_file):
     curBeads = {}
@@ -26,7 +32,9 @@ if not sys.argv[1:]:
     print("Please provide pdf file(s), or folder of pdf files, exported from Beadifier as an argument.")
     sys.exit(1)
 
-for x in sys.argv[1:]:
+args = parser.parse_args()
+
+for x in args.inputs:
     if not os.path.exists(x):
         print("File or folder does not exist.")
         sys.exit(1)
@@ -41,18 +49,31 @@ for x in sys.argv[1:]:
                 sys.exit(1)
 
 beads = {}
-for input in sys.argv[1:]:
+for input in args.inputs:
     if os.path.isfile(input):
         process_pdf_file(input)
     if os.path.isdir(input):
         for file in os.listdir(input):
             process_pdf_file(os.path.join(input, file))
 
+curTime = time.strftime("%Y%m%d-%H%M%S", time.localtime())
 if not os.path.exists("output"):
     os.mkdir("output")
-
-curTime = time.strftime("%Y%m%d-%H%M%S", time.localtime())
 fileName = "output/output_" + curTime + ".csv"
+
+if args.output:
+    (path, name) = os.path.split(args.output)
+    if name and not name.endswith(".csv"):
+        name = name + ".csv"
+    if path and not os.path.exists(path):
+        os.mkdir(path)
+    if path and not name:
+        fileName = os.path.join(path, "output_" + curTime + ".csv")
+    if name and not path:
+        fileName = os.path.join("output/", name)
+    if name and path:
+        fileName = os.path.join(path, name)
+
 with open(fileName, 'w') as f:
     for bead, count in beads.items():
         f.write(f"{bead},{count}\n")
