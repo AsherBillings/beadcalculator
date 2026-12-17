@@ -37,7 +37,6 @@ for x in args.inputs:
         for file in os.listdir(x):
             if not checkCSVextension(file):
                 print("File is not a csv file: " + file)
-                sys.exit(1)
 
 for input in args.inputs:
     if os.path.isfile(input) and checkCSVextension(input):

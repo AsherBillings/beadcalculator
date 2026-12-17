@@ -49,7 +49,6 @@ for x in args.inputs:
         for file in os.listdir(x):
             if not checkPDFextension(file):
                 print("File is not a pdf file: " + file)
-                sys.exit(1)
 
 beads = {}
 for input in args.inputs:
