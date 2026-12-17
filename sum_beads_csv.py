@@ -3,8 +3,6 @@ import os
 import time
 import argparse
 
-beads = {}
-
 parser = argparse.ArgumentParser(description="Sum bead counts from CSV files.")
 parser.add_argument("inputs", nargs="+", help="Input CSV files or directories")
 parser.add_argument("-o", "--output", type=str, help="Output directory and/or name for the CSV file")
@@ -38,6 +36,7 @@ for x in args.inputs:
             if not checkCSVextension(file):
                 print("File is not a csv file: " + file)
 
+beads = {}
 for input in args.inputs:
     if os.path.isfile(input) and checkCSVextension(input):
         process_csv_file(input)
