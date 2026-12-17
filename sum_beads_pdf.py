@@ -28,10 +28,6 @@ def process_pdf_file(pdf_file):
         beads[bead] = beads.get(bead, 0) + count
     print("Processed " + pdf_file)
 
-if not sys.argv[1:]:
-    print("Please provide pdf file(s), or folder of pdf files, exported from Beadifier as an argument.")
-    sys.exit(1)
-
 args = parser.parse_args()
 
 for x in args.inputs:

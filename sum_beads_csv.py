@@ -16,10 +16,6 @@ def process_csv_file(csv_file):
             beads[bead] = beads.get(bead, 0) + int(count)
     print("Processed " + csv_file)
 
-if not sys.argv[1:]:
-    print("Please provide csv file(s), or folder of csv files, as an argument.")
-    sys.exit(1)
-
 args = parser.parse_args()
 
 for x in args.inputs:
