@@ -5,6 +5,7 @@ import argparse
 
 parser = argparse.ArgumentParser(description="Sum bead counts from CSV files.")
 parser.add_argument("inputs", nargs="+", help="Input CSV files or directories")
+parser.add_argument('--verbose', '-v', action='store_true', help='Enable verbose output')
 parser.add_argument("-o", "--output", type=str, help="Output directory and/or name for the CSV file")
 
 def process_csv_file(csv_file):
@@ -12,7 +13,11 @@ def process_csv_file(csv_file):
         for x in f:
             bead, count = x.strip().split(",")
             beads[bead] = beads.get(bead, 0) + int(count)
-    print("Processed " + csv_file)
+    print_verbose("Processed " + csv_file)
+
+def print_verbose(message):
+    if args.verbose:
+        print(message)
 
 def checkCSVextension(file):
     filename = file.lower()
@@ -34,7 +39,7 @@ for x in args.inputs:
     elif os.path.isdir(x):
         for file in os.listdir(x):
             if not checkCSVextension(file):
-                print("File is not a csv file: " + file)
+                print_verbose(file + " is not a csv file, skipping.")
 
 beads = {}
 for input in args.inputs:

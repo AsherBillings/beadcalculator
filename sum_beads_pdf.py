@@ -7,6 +7,7 @@ import argparse
 parser = argparse.ArgumentParser(description="Count beads exported from Beadifier.")
 
 parser.add_argument("inputs", nargs="+", help="Input PDF files or directories")
+parser.add_argument('--verbose', '-v', action='store_true', help='Enable verbose output')
 parser.add_argument("-o", "--output", type=str, help="Output directory and/or name for the CSV file")
 
 def get_beads_from_pdf(pdf_file):
@@ -26,7 +27,11 @@ def process_pdf_file(pdf_file):
     pdf_beads = get_beads_from_pdf(pdf_file)
     for bead, count in pdf_beads.items():
         beads[bead] = beads.get(bead, 0) + count
-    print("Processed " + pdf_file)
+    print_verbose("Processed " + pdf_file)
+
+def print_verbose(message):
+    if args.verbose:
+        print(message)
 
 def checkPDFextension(file):
     filename = file.lower()
@@ -48,7 +53,7 @@ for x in args.inputs:
     elif os.path.isdir(x):
         for file in os.listdir(x):
             if not checkPDFextension(file):
-                print("File is not a pdf file: " + file)
+                print_verbose(file + " is not a pdf file, skipping.")
 
 beads = {}
 for input in args.inputs:
