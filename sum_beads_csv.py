@@ -16,28 +16,36 @@ def process_csv_file(csv_file):
             beads[bead] = beads.get(bead, 0) + int(count)
     print("Processed " + csv_file)
 
+def checkCSVextension(file):
+    filename = file.lower()
+    if filename.endswith(".csv"):
+        return True
+    else:
+        return False
+
 args = parser.parse_args()
 
 for x in args.inputs:
     if not os.path.exists(x):
-        print("File or folder does not exist.")
+        print("File or folder does not exist: " + x)
         sys.exit(1)
     if os.path.isfile(x):
-        if not x.endswith(".csv"):
-            print("File is not a csv file.")
+        if not checkCSVextension(x):
+            print("File is not a csv file: " + x)
             sys.exit(1)
     elif os.path.isdir(x):
         for file in os.listdir(x):
-            if not file.endswith(".csv"):
-                print("Folder contains a non-csv file.")
+            if not checkCSVextension(file):
+                print("File is not a csv file: " + file)
                 sys.exit(1)
 
 for input in args.inputs:
-    if os.path.isfile(input):
+    if os.path.isfile(input) and checkCSVextension(input):
         process_csv_file(input)
     if os.path.isdir(input):
         for file in os.listdir(input):
-            process_csv_file(os.path.join(input, file))
+            if checkCSVextension(file):
+                process_csv_file(os.path.join(input, file))
 
 if not os.path.exists("output"):
     os.mkdir("output")

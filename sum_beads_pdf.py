@@ -28,29 +28,37 @@ def process_pdf_file(pdf_file):
         beads[bead] = beads.get(bead, 0) + count
     print("Processed " + pdf_file)
 
+def checkPDFextension(file):
+    filename = file.lower()
+    if filename.endswith(".pdf"):
+        return True
+    else:
+        return False
+
 args = parser.parse_args()
 
 for x in args.inputs:
     if not os.path.exists(x):
-        print("File or folder does not exist.")
+        print("File or folder does not exist: " + x)
         sys.exit(1)
     if os.path.isfile(x):
-        if not x.endswith(".pdf"):
-            print("File is not a pdf file.")
+        if not checkPDFextension(x):
+            print("File is not a pdf file: " + x)
             sys.exit(1)
     elif os.path.isdir(x):
         for file in os.listdir(x):
-            if not file.endswith(".pdf"):
-                print("Folder contains a non-pdf file.")
+            if not checkPDFextension(file):
+                print("File is not a pdf file: " + file)
                 sys.exit(1)
 
 beads = {}
 for input in args.inputs:
-    if os.path.isfile(input):
+    if os.path.isfile(input) and checkPDFextension(input):
         process_pdf_file(input)
     if os.path.isdir(input):
         for file in os.listdir(input):
-            process_pdf_file(os.path.join(input, file))
+            if checkPDFextension(file):
+                process_pdf_file(os.path.join(input, file))
 
 curTime = time.strftime("%Y%m%d-%H%M%S", time.localtime())
 if not os.path.exists("output"):
